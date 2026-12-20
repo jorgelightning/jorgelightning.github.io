@@ -108,8 +108,9 @@ h2 { font-size: 2rem; margin-bottom: 0.6rem; }
 .text-links a:hover { text-decoration: underline; }
 
 /* ---------- Intro ---------- */
-.intro { min-height: 88vh; display: flex; align-items: center; gap: 2.5rem; }
-.intro-text { flex: 1; min-width: 0; }
+/* Text and terminal share a top edge; together they sit in the middle of the screen */
+.intro { min-height: 88vh; display: flex; flex-wrap: wrap; align-content: center; align-items: flex-start; gap: 2.5rem; }
+.intro-text { flex: 1 1 16rem; min-width: 0; } /* too little room beside the terminal: it moves below */
 
 /* Photo window, styled like a terminal */
 .photo-card {
