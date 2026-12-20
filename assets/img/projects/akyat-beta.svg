@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" role="img" aria-label="Akyat Beta app icon">
+  <rect x="18" y="18" width="72" height="72" fill="#DFA63C"/>
+  <path d="M36.4,70.5 L47.4,52.9 L57.3,61.7 L71.6,37.5" fill="none" stroke="#1B1408" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#1B1408">
+    <circle cx="36.4" cy="70.5" r="5.5"/>
+    <circle cx="47.4" cy="52.9" r="5.5"/>
+    <circle cx="57.3" cy="61.7" r="5.5"/>
+    <circle cx="71.6" cy="37.5" r="5.5"/>
+  </g>
+</svg>

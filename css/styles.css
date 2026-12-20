@@ -11075,6 +11075,19 @@ section.resume-section .resume-section-content {
   background: linear-gradient(135deg, #071b2d 0%, #0b3a4a 55%, #176e67 100%);
 }
 
+.project-card-visual-akyat-beta {
+  background: linear-gradient(135deg, #1b1408 0%, #6b4a12 55%, #dfa63c 100%);
+}
+
+.project-card-visual-bukid {
+  background: linear-gradient(135deg, #1c120c 0%, #2f5a2a 55%, #7fae4a 100%);
+}
+
+.project-status-dot.project-status-dot-building {
+  background: #f2c14e;
+  box-shadow: 0 0 0 0.2rem rgba(242, 193, 78, 0.18);
+}
+
 .project-art {
   position: relative;
   z-index: 1;
