@@ -158,6 +158,15 @@ h2 { font-size: 2rem; margin-bottom: 0.6rem; }
   animation: term-blink 1s steps(1) infinite;
 }
 @keyframes term-blink { 50% { opacity: 0; } }
+/* Dragging: the title bar is the handle */
+.term-bar { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.term-bar i:first-child { cursor: pointer; }
+.photo-card { position: relative; }
+.photo-card.is-moved { z-index: 6; box-shadow: 0 1.2rem 2.5rem rgba(0, 0, 0, 0.45); } /* above the side bar */
+.photo-card.is-dragging, .photo-card.is-dragging .term-bar { cursor: grabbing; }
+.photo-card.is-dragging { z-index: 7; }
+.photo-card.is-returning { transition: transform 350ms ease, box-shadow 350ms ease; }
+
 /* The photo fills whatever the bars leave */
 .term-view { position: relative; flex: 1; min-height: 0; background: var(--side); overflow: hidden; }
 /* Each photo sharpens as it downloads. The script sets data-q on the pane:
@@ -304,5 +313,5 @@ h2 { font-size: 2rem; margin-bottom: 0.6rem; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .term-cursor { animation: none; }
-  .term-pane img { transition: none; }
+  .term-pane img, .photo-card.is-returning { transition: none; }
 }

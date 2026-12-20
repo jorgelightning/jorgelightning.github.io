@@ -31,7 +31,7 @@
         </p>
       </div>
       <figure class="photo-card" data-term>
-        <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span class="term-title">~/activities/bouldering</span></div>
+        <div class="term-bar" aria-hidden="true" title="Drag to move · double-click to put back"><i title="Put back"></i><i></i><i></i><span class="term-title">~/activities/bouldering</span></div>
         <div class="term-line" aria-hidden="true"><b>$</b> <span class="term-cmd">cd bouldering</span><i class="term-cursor"></i></div>
         <div class="term-view">
           <div class="term-pane is-on" data-dir="bouldering" style="--pos:70% 45%">
@@ -213,6 +213,60 @@
       }
       title.textContent = '~/activities';
       run(dirs[0]);
+    });
+
+    // The terminal can be dragged around by its title bar, like a real window.
+    // It stays inside the browser window, keeps scrolling with the page, and
+    // goes back to its place on reload, on a double-click of the title bar,
+    // or on a click of the yellow dot.
+    document.querySelectorAll('[data-term]').forEach(function (term) {
+      var bar = term.querySelector('.term-bar'), dot = bar.querySelector('i');
+      var x = 0, y = 0, drag = null;
+      function place(nx, ny) {
+        x = nx; y = ny;
+        term.style.transform = x || y ? 'translate(' + x + 'px,' + y + 'px)' : '';
+        term.classList.toggle('is-moved', !!(x || y));
+      }
+      function snapBack() {
+        if (!x && !y) return;
+        term.classList.add('is-returning');
+        place(0, 0);
+        setTimeout(function () { term.classList.remove('is-returning'); }, 400);
+      }
+      bar.addEventListener('pointerdown', function (e) {
+        if (e.button !== 0 || e.target === dot) return;
+        var r = term.getBoundingClientRect();
+        var top = document.querySelector('.side').getBoundingClientRect();
+        drag = {
+          id: e.pointerId, px: e.clientX, py: e.clientY, x: x, y: y,
+          // how far it may go each way before an edge leaves the window
+          minX: x - r.left, maxX: x + document.documentElement.clientWidth - r.right,
+          minY: y - r.top + (top.width >= innerWidth ? top.bottom : 0), maxY: y + innerHeight - r.bottom
+        };
+        term.classList.add('is-dragging');
+        e.preventDefault();
+      });
+      // Followed on the whole window, so a fast drag can't slip off the bar
+      addEventListener('pointermove', function (e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        place(Math.min(drag.maxX, Math.max(drag.minX, drag.x + e.clientX - drag.px)),
+              Math.min(drag.maxY, Math.max(drag.minY, drag.y + e.clientY - drag.py)));
+      });
+      function drop(e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        drag = null;
+        term.classList.remove('is-dragging');
+      }
+      addEventListener('pointerup', drop);
+      addEventListener('pointercancel', drop);
+      bar.addEventListener('dblclick', snapBack);
+      dot.addEventListener('click', snapBack);
+      // A narrower or wider window moves the layout, so put it back then. Phones
+      // also fire resize when the address bar hides on scroll: height only, ignored.
+      var lastWidth = innerWidth;
+      addEventListener('resize', function () {
+        if (innerWidth !== lastWidth) { lastWidth = innerWidth; place(0, 0); }
+      });
     });
   </script>
 </body>
