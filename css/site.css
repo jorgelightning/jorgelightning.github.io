@@ -115,6 +115,9 @@ h2 { font-size: 2rem; margin-bottom: 0.6rem; }
 .photo-card {
   flex: none;
   width: 25rem;
+  aspect-ratio: 4 / 3; /* the whole window, bars included */
+  display: flex;
+  flex-direction: column;
   margin: 0;
   overflow: hidden;
   background: var(--card);
@@ -154,7 +157,8 @@ h2 { font-size: 2rem; margin-bottom: 0.6rem; }
   animation: term-blink 1s steps(1) infinite;
 }
 @keyframes term-blink { 50% { opacity: 0; } }
-.term-view { position: relative; aspect-ratio: 4 / 3; background: var(--side); overflow: hidden; }
+/* The photo fills whatever the bars leave */
+.term-view { position: relative; flex: 1; min-height: 0; background: var(--side); overflow: hidden; }
 /* Each photo sharpens as it downloads. The script sets data-q on the pane:
    0 = big pixels, 1 and 2 = finer pixels (a third and two thirds of the file
    have arrived), 3 = the full photo. The pixelated versions are tiny and built
