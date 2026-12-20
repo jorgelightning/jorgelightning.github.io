@@ -155,18 +155,18 @@ h2 { font-size: 2rem; margin-bottom: 0.6rem; }
 }
 @keyframes term-blink { 50% { opacity: 0; } }
 .term-view { position: relative; aspect-ratio: 4 / 3; background: var(--side); overflow: hidden; }
-/* Each photo arrives the way a picture does on a slow connection: big
-   pixels first, then smaller pixels, then the full photo once it has really
-   downloaded. The two pixelated versions are tiny and built into the page. */
-.term-pane { position: absolute; inset: 0; opacity: 0; transition: opacity 0s 1300ms; }
-.term-pane.is-on { opacity: 1; z-index: 1; transition: none; }
+/* Each photo sharpens as it downloads. The script sets data-q on the pane:
+   0 = big pixels, 1 and 2 = finer pixels (a third and two thirds of the file
+   have arrived), 3 = the full photo. The pixelated versions are tiny and built
+   into the page, so they show at once. */
+.term-pane { position: absolute; inset: 0; opacity: 0; }
+.term-pane.is-on { opacity: 1; z-index: 1; }
 .term-pane > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 .term-pane .px { background-size: cover; background-position: var(--pos); image-rendering: pixelated; }
-.term-pane img { object-fit: cover; object-position: var(--pos); opacity: 0; }
-.term-pane .px2 { opacity: 0; }
-.term-pane.is-on .px2 { animation: term-show 1ms 380ms forwards; }
-.term-pane.is-on img.loaded { animation: term-show 320ms 800ms ease-out forwards; }
-@keyframes term-show { to { opacity: 1; } }
+.term-pane .px2, .term-pane .px3 { opacity: 0; }
+.term-pane[data-q="1"] .px2, .term-pane[data-q="2"] .px2, .term-pane[data-q="2"] .px3 { opacity: 1; }
+.term-pane img { object-fit: cover; object-position: var(--pos); opacity: 0; transition: opacity 250ms ease-out; }
+.term-pane[data-q="3"] img, .term-pane img.nojs { opacity: 1; }
 
 /* ---------- Projects ---------- */
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin-top: 2.8rem; }
@@ -299,7 +299,5 @@ h2 { font-size: 2rem; margin-bottom: 0.6rem; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .term-cursor { animation: none; }
-  .term-pane { transition: none; }
-  .term-pane .px { display: none; }
-  .term-pane img, .term-pane.is-on img.loaded { opacity: 1; animation: none; }
+  .term-pane img { transition: none; }
 }
