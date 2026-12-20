@@ -236,12 +236,11 @@
       bar.addEventListener('pointerdown', function (e) {
         if (e.button !== 0 || e.target === dot) return;
         var r = term.getBoundingClientRect();
-        var top = document.querySelector('.side').getBoundingClientRect();
         drag = {
           id: e.pointerId, px: e.clientX, py: e.clientY, x: x, y: y,
           // how far it may go each way before an edge leaves the window
           minX: x - r.left, maxX: x + document.documentElement.clientWidth - r.right,
-          minY: y - r.top + (top.width >= innerWidth ? top.bottom : 0), maxY: y + innerHeight - r.bottom
+          minY: y - r.top, maxY: y + innerHeight - r.bottom
         };
         term.classList.add('is-dragging');
         e.preventDefault();

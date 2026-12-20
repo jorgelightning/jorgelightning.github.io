@@ -108,9 +108,30 @@ h2 { font-size: 2rem; margin-bottom: 0.6rem; }
 .text-links a:hover { text-decoration: underline; }
 
 /* ---------- Intro ---------- */
-/* Text and terminal share a top edge; together they sit in the middle of the screen */
-.intro { min-height: 88vh; display: flex; flex-wrap: wrap; align-content: center; align-items: flex-start; gap: 2.5rem; }
-.intro-text { flex: 1 1 16rem; min-width: 0; } /* too little room beside the terminal: it moves below */
+/* Staggered intro: the heading runs across the top, the text keeps a
+   comfortable reading width on the left, and the terminal sits beside it a
+   little lower, hanging past the links. The last row (1fr) takes up the
+   terminal's extra height, so the paragraphs keep their normal spacing. */
+.intro {
+  min-height: 88vh;
+  display: grid;
+  grid-template-columns: minmax(0, 38rem) 25rem;
+  grid-template-rows: auto auto auto auto auto 1fr;
+  justify-content: space-between;
+  align-content: center;
+  column-gap: 3rem;
+}
+.intro-text { display: contents; } /* its pieces take part in the grid directly */
+.intro h1, .intro .sub { grid-column: 1 / -1; }
+.intro .lead, .intro .text-links { grid-column: 1; }
+.intro .photo-card { grid-column: 2; grid-row: 3 / -1; align-self: start; margin-top: 2.2rem; }
+
+/* Not enough room side by side: the terminal moves below the text, on the right */
+@media (min-width: 901px) and (max-width: 1150px) {
+  .intro { grid-template-columns: minmax(0, 1fr); }
+  .intro .lead { max-width: 38rem; }
+  .intro .photo-card { grid-column: 1; grid-row: auto; justify-self: end; margin-top: 2rem; }
+}
 
 /* Photo window, styled like a terminal */
 .photo-card {
@@ -162,9 +183,10 @@ h2 { font-size: 2rem; margin-bottom: 0.6rem; }
 .term-bar { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .term-bar i:first-child { cursor: pointer; }
 .photo-card { position: relative; }
-.photo-card.is-moved { z-index: 6; box-shadow: 0 1.2rem 2.5rem rgba(0, 0, 0, 0.45); } /* above the side bar */
+/* Once picked up it sits above everything: menu, bolt, cards. At rest it scrolls under the phone's top bar like the rest of the page. */
+.photo-card.is-moved, .photo-card.is-dragging, .photo-card.is-returning { z-index: 100; }
+.photo-card.is-moved { box-shadow: 0 1.2rem 2.5rem rgba(0, 0, 0, 0.45); }
 .photo-card.is-dragging, .photo-card.is-dragging .term-bar { cursor: grabbing; }
-.photo-card.is-dragging { z-index: 7; }
 .photo-card.is-returning { transition: transform 350ms ease, box-shadow 350ms ease; }
 
 /* The photo fills whatever the bars leave */
@@ -281,7 +303,8 @@ h2 { font-size: 2rem; margin-bottom: 0.6rem; }
   main { margin-left: 0; padding-top: var(--bar-height); }
   section { padding: 4.5rem 1.4rem; }
   h1 { font-size: 2.5rem; }
-  .intro { min-height: 0; flex-direction: column; align-items: stretch; gap: 2rem; }
+  .intro { min-height: 0; grid-template-columns: minmax(0, 1fr); }
+  .intro .photo-card { grid-column: 1; grid-row: auto; margin-top: 2rem; }
   .photo-card { width: 100%; }
   .edu { flex-direction: column; gap: 0.4rem; }
 
