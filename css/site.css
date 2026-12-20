@@ -164,7 +164,7 @@ h2 { font-size: 2rem; margin-bottom: 0.6rem; }
   object-position: 70% 45%;
 }
 .term-pane[hidden] { display: none; }
-.term-pane.term-surf { object-position: 58% 50%; }
+.term-pane.term-surf { object-position: 35% 80%; }
 .term-pane.term-in { animation: term-reveal 420ms steps(14) both; }
 @keyframes term-reveal { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 
